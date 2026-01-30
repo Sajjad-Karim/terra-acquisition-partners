@@ -1,0 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Site background – soft slate blue */
+    --background: 222 26% 94%;
+    --foreground: 224 71% 4%;
+
+    /* Card: slightly lighter than bg for contrast */
+    --card: 222 22% 98%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 222 22% 98%;
+    --popover-foreground: 224 71% 4%;
+
+    --primary: 238 76% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary/muted: slate blue to match bg */
+    --secondary: 222 24% 90%;
+    --secondary-foreground: 224 71% 4%;
+
+    --muted: 222 22% 92%;
+    --muted-foreground: 222 12% 42%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 22% 86%;
+    --input: 222 22% 88%;
+    --ring: 238 76% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --primary-dark: 238 76% 43%;
+    --primary-light: 238 76% 63%;
+    --surface-blue: 222 35% 96%;
+    --surface-blue-hover: 222 35% 91%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Gradients - blue family */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(238, 76%, 43%) 0%,
+      hsl(238, 76%, 53%) 50%,
+      hsl(238, 76%, 63%) 100%
+    );
+    --gradient-subtle: linear-gradient(
+      180deg,
+      hsl(222, 22%, 97%) 0%,
+      hsl(222, 26%, 94%) 100%
+    );
+
+    /* Shadows - neutral */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md:
+      0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg:
+      0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+    --shadow-xl:
+      0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+
+    --sidebar-background: 222 22% 97%;
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-primary: 238 76% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 24% 90%;
+    --sidebar-accent-foreground: 224 71% 4%;
+    --sidebar-border: 222 22% 88%;
+    --sidebar-ring: 238 76% 53%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 220 14% 98%;
+
+    --card: 224 47% 8%;
+    --card-foreground: 220 14% 98%;
+
+    --popover: 224 47% 8%;
+    --popover-foreground: 220 14% 98%;
+
+    --primary: 238 76% 60%;
+    --primary-foreground: 224 71% 4%;
+
+    --secondary: 224 30% 14%;
+    --secondary-foreground: 220 14% 98%;
+
+    --muted: 224 30% 14%;
+    --muted-foreground: 220 9% 65%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 224 71% 4%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 224 30% 18%;
+    --input: 224 30% 18%;
+    --ring: 238 76% 60%;
+
+    --primary-dark: 238 76% 50%;
+    --primary-light: 238 76% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Instrument Serif", serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl border border-border/60 p-6 sm:p-8;
+    box-shadow: var(--shadow-md);
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-gap {
+    @apply gap-6 sm:gap-8 lg:gap-10;
+  }
+
+  .legal-section {
+    @apply mb-6;
+  }
+
+  .legal-section h2 {
+    @apply text-lg sm:text-xl font-semibold text-foreground mb-3;
+  }
+
+  .legal-section p,
+  .legal-section li {
+    @apply text-muted-foreground leading-relaxed mb-2 text-sm sm:text-base;
+  }
+
+  .legal-section ul {
+    @apply list-disc list-inside space-y-1.5 ml-4;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.35s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
