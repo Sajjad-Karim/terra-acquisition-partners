@@ -25,7 +25,7 @@ const ScrollToTop = () => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster position="top-center" richColors />
+      <Toaster position="bottom-right" richColors />
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
