@@ -27,7 +27,7 @@ export default function Terms() {
           <div className="max-w-4xl mx-auto">
             <div className="card-elevated animate-scale-in prose prose-slate max-w-none">
 
-              {/* Section 1 */}
+              {/* Section 1 - Acceptance of Terms */}
               <div className="legal-section">
                 <h2>1. Acceptance of Terms</h2>
                 <p>
@@ -37,7 +37,7 @@ export default function Terms() {
                 </p>
               </div>
 
-              {/* Section 2 - SMS Terms */}
+              {/* Section 2 - SMS Text Message Service Terms */}
               <div className="legal-section">
                 <h2>2. SMS Text Message Service Terms</h2>
                 <p>
@@ -45,7 +45,9 @@ export default function Terms() {
                   you expressly consent to receive SMS text messages from {config.companyName} for {config.useCase}.
                 </p>
                 
-                <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">Message Frequency and Charges</h3>
+                <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">
+                  Message Frequency and Charges
+                </h3>
                 <ul>
                   <li>{config.messageFrequency}.</li>
                   <li>Message and data rates may apply. Contact your mobile carrier for details about your text plan.</li>
@@ -54,19 +56,19 @@ export default function Terms() {
 
                 <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">Opting Out</h3>
                 <ul>
-                  <li>{getStopText()}.</li>
+                  <li>Reply STOP to opt out of SMS messages at any time. {getStopText()}.</li>
                   <li>Upon opting out, you will receive a confirmation message and no further SMS messages from us.</li>
                   <li>You may re-subscribe at any time by completing our opt-in form.</li>
                 </ul>
 
                 <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">Getting Help</h3>
                 <ul>
-                  <li>{getHelpText()}.</li>
+                  <li>Reply HELP for assistance with our SMS program. {getHelpText()}.</li>
                   <li>You may also contact us via email at {config.email}.</li>
                 </ul>
               </div>
 
-              {/* Section 3 - A2P Compliance */}
+              {/* Section 3 - A2P 10DLC Compliance */}
               <div className="legal-section">
                 <h2>3. A2P 10DLC Compliance</h2>
                 <p>
@@ -82,7 +84,7 @@ export default function Terms() {
                 </ul>
               </div>
 
-              {/* Section 4 */}
+              {/* Section 4 - Prohibited Uses */}
               <div className="legal-section">
                 <h2>4. Use of Service</h2>
                 <p>You agree to use our services only for lawful purposes and in accordance with these Terms. You agree not to:</p>
@@ -94,7 +96,7 @@ export default function Terms() {
                 </ul>
               </div>
 
-              {/* Section 5 - Privacy */}
+              {/* Section 5 - Privacy and Data Protection */}
               <div className="legal-section">
                 <h2>5. Privacy and Data Protection</h2>
                 <p>
@@ -108,7 +110,7 @@ export default function Terms() {
                 </ul>
               </div>
 
-              {/* Section 6 */}
+              {/* Section 6 - Limitation of Liability */}
               <div className="legal-section">
                 <h2>6. Limitation of Liability</h2>
                 <p>
@@ -123,7 +125,7 @@ export default function Terms() {
                 </p>
               </div>
 
-              {/* Section 7 */}
+              {/* Section 7 - Changes to Terms */}
               <div className="legal-section">
                 <h2>7. Changes to Terms</h2>
                 <p>
@@ -134,7 +136,7 @@ export default function Terms() {
                 </p>
               </div>
 
-              {/* Section 8 - Contact */}
+              {/* Section 8 - Contact Information */}
               <div className="legal-section">
                 <h2>8. Contact Information</h2>
                 <p>

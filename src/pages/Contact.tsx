@@ -23,6 +23,7 @@ interface FormData {
   subject: string;
   message: string;
   smsConsent: boolean;
+  smsTerms: boolean;
 }
 
 export default function Contact() {
@@ -33,6 +34,7 @@ export default function Contact() {
     subject: "",
     message: "",
     smsConsent: false,
+    smsTerms: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -191,7 +193,7 @@ export default function Contact() {
                       <Input
                         id="name"
                         type="text"
-                        placeholder="Your name"
+                        placeholder="Jane Doe"
                         value={formData.name}
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
@@ -212,7 +214,7 @@ export default function Contact() {
                       <Input
                         id="email"
                         type="email"
-                        placeholder="your@email.com"
+                        placeholder="jane@example.com"
                         value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
@@ -235,7 +237,7 @@ export default function Contact() {
                       <Input
                         id="phone"
                         type="tel"
-                        placeholder="(123) 456-7890"
+                        placeholder="+1 (555) 123-4567"
                         value={formData.phone}
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
@@ -255,7 +257,7 @@ export default function Contact() {
                       <Input
                         id="subject"
                         type="text"
-                        placeholder="How can we help?"
+                        placeholder="Property inquiry"
                         value={formData.subject}
                         onChange={(e) =>
                           setFormData({ ...formData, subject: e.target.value })
@@ -275,7 +277,7 @@ export default function Contact() {
                     </Label>
                     <Textarea
                       id="message"
-                      placeholder="Tell us more about your inquiry..."
+                      placeholder="Hi, I would like to learn more about your services."
                       value={formData.message}
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
@@ -285,10 +287,10 @@ export default function Contact() {
                     />
                   </div>
 
-                  {/* SMS Consent (Optional) */}
-                  <div className="bg-muted/50 rounded-xl p-5 border border-border/50 space-y-3">
+                  {/* Optional SMS Opt-in */}
+                  <div className="bg-muted/50 rounded-xl p-5 border border-border/50 space-y-4">
                     <h3 className="font-semibold text-foreground text-sm">
-                      SMS Updates (Optional)
+                      Optional: Opt in to SMS updates
                     </h3>
                     <div className="flex items-start gap-4">
                       <Checkbox
@@ -306,27 +308,43 @@ export default function Contact() {
                         htmlFor="smsConsent"
                         className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
                       >
-                        {
-                          getContactOptInLanguage().split(
-                            "Terms and Conditions"
-                          )[0]
+                        By checking, you are allowing to receive transactional/informational SMS
+                        communications regarding account notifications, customer care, etc, from{" "}
+                        {config.companyName}. Message frequency may vary. Message and data rates may
+                        apply. Reply HELP for help or STOP to opt-out.
+                      </Label>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <Checkbox
+                        id="smsTerms"
+                        checked={formData.smsTerms}
+                        onCheckedChange={(checked) =>
+                          setFormData({
+                            ...formData,
+                            smsTerms: checked as boolean,
+                          })
                         }
+                        className="mt-1"
+                      />
+                      <Label
+                        htmlFor="smsTerms"
+                        className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+                      >
+                        By checking, I accept the{" "}
                         <Link
                           to="/terms"
                           className="text-primary hover:underline font-medium"
                         >
-                          Terms and Conditions
-                        </Link>
-                        {" and "}
+                          Terms of Service
+                        </Link>{" "}
+                        and{" "}
                         <Link
                           to="/privacy-policy"
                           className="text-primary hover:underline font-medium"
                         >
                           Privacy Policy
                         </Link>
-                        . {config.messageFrequency}. Standard message and data
-                        rates may apply. For HELP, text {config.phone}. Text
-                        STOP to unsubscribe.
+                        .
                       </Label>
                     </div>
                   </div>

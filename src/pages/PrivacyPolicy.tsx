@@ -36,7 +36,7 @@ export default function PrivacyPolicy() {
                 </p>
               </div>
 
-              {/* Section 1 */}
+              {/* Section 1 - Information We Collect */}
               <div className="legal-section">
                 <h2>1. Information We Collect</h2>
                 <p>We may collect the following types of information:</p>
@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
                 </ul>
               </div>
 
-              {/* Section 2 */}
+              {/* Section 2 - How We Use Your Information */}
               <div className="legal-section">
                 <h2>2. How We Use Your Information</h2>
                 <p>We use the information we collect to:</p>
@@ -62,23 +62,39 @@ export default function PrivacyPolicy() {
                 </ul>
               </div>
 
-              {/* Section 3 - SMS Service */}
+              {/* Section 3 - SMS Text Message Service */}
               <div className="legal-section">
                 <h2>3. SMS Text Message Service</h2>
                 <p>
                   If you opt-in to receive SMS messages from {config.companyName}, the following applies:
                 </p>
                 <ul>
-                  <li><strong>Use Case:</strong> We send SMS messages related to {config.useCase}.</li>
-                  <li><strong>No Third-Party Sharing:</strong> Mobile information will NOT be shared with third parties for marketing or promotional purposes.</li>
-                  <li><strong>Message Frequency:</strong> {config.messageFrequency}.</li>
-                  <li><strong>Costs:</strong> Message and data rates may apply. Contact your carrier for details.</li>
-                  <li><strong>Opt-Out:</strong> {getStopText()}. You will receive confirmation of your opt-out.</li>
-                  <li><strong>Help:</strong> {getHelpText()}.</li>
+                  <li>
+                    <strong>Use Case:</strong> We send SMS messages related to {config.useCase},
+                    including follow-up messages related to your property inquiry and ongoing conversations.
+                  </li>
+                  <li>
+                    <strong>Message Frequency:</strong> Message frequency varies based on your inquiry,
+                    engagement, and property availability. {config.messageFrequency}.
+                  </li>
+                  <li>
+                    <strong>Costs:</strong> Message and data rates may apply. Contact your carrier for details.
+                  </li>
+                  <li>
+                    <strong>Opt-Out:</strong> Reply STOP to opt out at any time. {getStopText()}. You will
+                    receive confirmation of your opt-out.
+                  </li>
+                  <li>
+                    <strong>Help:</strong> Reply HELP for assistance. {getHelpText()}.
+                  </li>
+                  <li>
+                    <strong>No Third-Party Sharing:</strong> Mobile information will NOT be shared with third
+                    parties for marketing.
+                  </li>
                 </ul>
               </div>
 
-              {/* Section 4 */}
+              {/* Section 4 - Information Sharing */}
               <div className="legal-section">
                 <h2>4. Information Sharing</h2>
                 <p>
@@ -92,7 +108,7 @@ export default function PrivacyPolicy() {
                 </ul>
               </div>
 
-              {/* Section 5 - A2P Compliance */}
+              {/* Section 5 - A2P 10DLC Compliance */}
               <div className="legal-section">
                 <h2>5. A2P 10DLC Compliance</h2>
                 <p>
@@ -108,7 +124,7 @@ export default function PrivacyPolicy() {
                 </ul>
               </div>
 
-              {/* Section 6 */}
+              {/* Section 6 - Your Rights */}
               <div className="legal-section">
                 <h2>6. Your Rights</h2>
                 <p>You have the right to:</p>
@@ -121,7 +137,7 @@ export default function PrivacyPolicy() {
                 </ul>
               </div>
 
-              {/* Section 7 */}
+              {/* Section 7 - Data Security */}
               <div className="legal-section">
                 <h2>7. Data Security</h2>
                 <p>
@@ -131,7 +147,7 @@ export default function PrivacyPolicy() {
                 </p>
               </div>
 
-              {/* Section 8 - Contact */}
+              {/* Section 8 - Contact Information */}
               <div className="legal-section">
                 <h2>8. Contact Information</h2>
                 <p>

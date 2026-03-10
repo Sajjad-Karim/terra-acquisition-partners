@@ -119,8 +119,8 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             © {currentYear} {config.companyName}. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground px-2.5 py-1 rounded-md border border-border/60 bg-card">
-            A2P 10DLC & TCPA Compliant
+          <p className="text-xs text-muted-foreground px-2.5 py-1 rounded-md border border-border/60 bg-card text-center">
+            Technology Solutions Provider committed to A2P 10DLC compliance
           </p>
         </div>
       </div>

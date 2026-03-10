@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
 import { Layout } from "@/components/Layout";
 import {
   config,
@@ -18,7 +19,9 @@ interface FormData {
   name: string;
   phone: string;
   email: string;
-  consent: boolean;
+  propertyDetails: string;
+  smsConsent: boolean;
+  termsConsent: boolean;
 }
 
 export default function SmsOptin() {
@@ -26,7 +29,9 @@ export default function SmsOptin() {
     name: "",
     phone: "",
     email: "",
-    consent: false,
+    propertyDetails: "",
+    smsConsent: false,
+    termsConsent: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -59,8 +64,13 @@ export default function SmsOptin() {
       return;
     }
 
-    if (!formData.consent) {
-      toast.error("Please check the consent box to continue.");
+    if (!formData.propertyDetails.trim()) {
+      toast.error("Please provide your property details.");
+      return;
+    }
+
+    if (!formData.smsConsent || !formData.termsConsent) {
+      toast.error("Please check both consent boxes to continue.");
       return;
     }
 
@@ -70,7 +80,14 @@ export default function SmsOptin() {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     toast.success("You have successfully subscribed to SMS updates!");
-    setFormData({ name: "", phone: "", email: "", consent: false });
+    setFormData({
+      name: "",
+      phone: "",
+      email: "",
+      propertyDetails: "",
+      smsConsent: false,
+      termsConsent: false,
+    });
     setIsSubmitting(false);
   };
 
@@ -124,7 +141,7 @@ export default function SmsOptin() {
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Enter your full name"
+                    placeholder="Jane Doe"
                     value={formData.name}
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
@@ -145,7 +162,7 @@ export default function SmsOptin() {
                   <Input
                     id="phone"
                     type="tel"
-                    placeholder="(123) 456-7890"
+                    placeholder="+1 (555) 123-4567"
                     value={formData.phone}
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
@@ -166,7 +183,7 @@ export default function SmsOptin() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder="jane@example.com"
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
@@ -176,32 +193,79 @@ export default function SmsOptin() {
                   />
                 </div>
 
-                {/* Consent Checkbox */}
-                <div className="bg-muted/50 rounded-xl p-5 border border-border/50 space-y-3">
+                {/* Property Details Field */}
+                <div className="space-y-2">
+                  <Label
+                    htmlFor="propertyDetails"
+                    className="text-foreground font-medium"
+                  >
+                    Property Details <span className="text-destructive">*</span>
+                  </Label>
+                  <Textarea
+                    id="propertyDetails"
+                    placeholder={`Enter your property address and any relevant details
+(e.g., 123 Main St, Austin, TX 78701 - 3 bed/2 bath single family home)`}
+                    value={formData.propertyDetails}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        propertyDetails: e.target.value,
+                      })
+                    }
+                    className="bg-background min-h-[120px]"
+                    required
+                  />
+                </div>
+
+                {/* Consent Checkboxes */}
+                <div className="bg-muted/50 rounded-xl p-5 border border-border/50 space-y-4">
                   <div className="flex items-start gap-4">
                     <Checkbox
-                      id="consent"
-                      checked={formData.consent}
+                      id="smsConsent"
+                      checked={formData.smsConsent}
                       onCheckedChange={(checked) =>
                         setFormData({
                           ...formData,
-                          consent: checked as boolean,
+                          smsConsent: checked as boolean,
                         })
                       }
                       className="mt-1"
                     />
                     <Label
-                      htmlFor="consent"
+                      htmlFor="smsConsent"
                       className="text-sm text-foreground leading-relaxed cursor-pointer"
                     >
-                      {getOptInLanguage().split("Terms of Service")[0]}
+                      By checking, you are allowing to receive transactional/informational SMS
+                      communications regarding account notifications, customer care, etc, from{" "}
+                      {config.companyName}. Message frequency may vary. Message and data rates may
+                      apply. Reply HELP for help or STOP to opt-out.
+                    </Label>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <Checkbox
+                      id="termsConsent"
+                      checked={formData.termsConsent}
+                      onCheckedChange={(checked) =>
+                        setFormData({
+                          ...formData,
+                          termsConsent: checked as boolean,
+                        })
+                      }
+                      className="mt-1"
+                    />
+                    <Label
+                      htmlFor="termsConsent"
+                      className="text-sm text-foreground leading-relaxed cursor-pointer"
+                    >
+                      By checking, I accept the{" "}
                       <Link
                         to="/terms"
                         className="text-primary hover:underline font-medium"
                       >
                         Terms of Service
-                      </Link>
-                      {" and "}
+                      </Link>{" "}
+                      and{" "}
                       <Link
                         to="/privacy-policy"
                         className="text-primary hover:underline font-medium"
